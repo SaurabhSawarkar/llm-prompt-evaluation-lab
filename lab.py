@@ -5,10 +5,21 @@ import json
 import time
 from pathlib import Path
 
-DATA = Path(__file__).with_name("postings.json")
-cases = json.loads(DATA.read_text(encoding="utf-8"))
-snippets = [{"id": x["id"], "snippet": x["snippet"]} for x in cases]
-golden = [{"id": x["id"], **x["expected"]} for x in cases]
+DATA = Path(__file__).resolve().parent / "data"
+
+
+def load_jsonl(filename):
+    lines = (DATA / filename).read_text(encoding="utf-8").splitlines()
+    rows = [json.loads(line) for line in lines if line.strip()]
+    if not rows or len({row["id"] for row in rows}) != len(rows):
+        raise ValueError(f"{filename} must contain records with unique IDs")
+    return rows
+
+
+snippets = load_jsonl("job_snippets.jsonl")
+golden = load_jsonl("golden_set.jsonl")
+if {x["id"] for x in snippets} != {x["id"] for x in golden}:
+    raise ValueError("Posting and reference IDs must match")
 
 MODEL = 'gpt-4o-mini'
 JUDGE_MODEL = 'gpt-4o'
@@ -367,7 +378,7 @@ def generate_comparison(final_results: list[dict]):
 
     print(summary)
 
-    summary.to_markdown("comparison.md")
+    summary.to_markdown("comparison.latest.md")
 
     return summary
 
@@ -377,8 +388,8 @@ def demo():
     candidate = {"company": "Harbor Kite", "role": "Android Engineer",
                  "years_experience_required": 0}
     print("Offline example | Fixed prediction: 0 years")
-    for case in cases[:2]:
-        expected = case["expected"]
+    for case in snippets[:2]:
+        expected = golden_lookup[case["id"]]
         print(case["snippet"])
         print("Expected:", json.dumps(expected["years_experience_required"]),
               "| Matches:", score_accuracy(candidate, expected), "/ 3")
