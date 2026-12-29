@@ -1,0 +1,92 @@
+[
+  {
+    "id": "p01",
+    "snippet": "Harbor Kite is hiring: Android Engineer. No previous experience required.",
+    "expected": {
+      "company": "Harbor Kite",
+      "role": "Android Engineer",
+      "years_experience_required": 0
+    }
+  },
+  {
+    "id": "p02",
+    "snippet": "Harbor Kite is hiring: Android Engineer. Tell us about an app you built. We have no fixed years threshold.",
+    "expected": {
+      "company": "Harbor Kite",
+      "role": "Android Engineer",
+      "years_experience_required": null
+    }
+  },
+  {
+    "id": "p03",
+    "snippet": "Ridge Arc is hiring: Platform Engineer. 4+ years operating production systems.",
+    "expected": {
+      "company": "Ridge Arc",
+      "role": "Platform Engineer",
+      "years_experience_required": 4
+    }
+  },
+  {
+    "id": "p04",
+    "snippet": "Mint Pier is hiring: QA Lead. Three to six years in automation.",
+    "expected": {
+      "company": "Mint Pier",
+      "role": "QA Lead",
+      "years_experience_required": 3
+    }
+  },
+  {
+    "id": "p05",
+    "snippet": "Loam Grid is hiring: Product Designer. At least two years in design.",
+    "expected": {
+      "company": "Loam Grid",
+      "role": "Product Designer",
+      "years_experience_required": 2
+    }
+  },
+  {
+    "id": "p06",
+    "snippet": "River Quartz is hiring: Data Analyst. One year of hands-on SQL required.",
+    "expected": {
+      "company": "River Quartz",
+      "role": "Data Analyst",
+      "years_experience_required": 1
+    }
+  },
+  {
+    "id": "p07",
+    "snippet": "Violet Coil is hiring: Backend Engineer. Join a team of 12 founded in 2018.",
+    "expected": {
+      "company": "Violet Coil",
+      "role": "Backend Engineer",
+      "years_experience_required": null
+    }
+  },
+  {
+    "id": "p08",
+    "snippet": "Sail Grove is hiring: Engineering Manager. 5 years minimum. 8 years preferred.",
+    "expected": {
+      "company": "Sail Grove",
+      "role": "Engineering Manager",
+      "years_experience_required": 5
+    }
+  },
+  {
+    "id": "p09",
+    "snippet": "Blue Hatch Ltd is hiring: Site Reliability Engineer. Bring 3 years in incident response.",
+    "expected": {
+      "company": "Blue Hatch Ltd",
+      "role": "Site Reliability Engineer",
+      "years_experience_required": 3
+    }
+  },
+  {
+    "id": "p10",
+    "snippet": "Paper Lark is hiring: Graduate Developer. We welcome graduates with no prior work experience.",
+    "expected": {
+      "company": "Paper Lark",
+      "role": "Graduate Developer",
+      "years_experience_required": 0
+    }
+  }
+]
